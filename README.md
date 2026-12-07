@@ -53,7 +53,7 @@ or the FAIRagro Blogpost:
 ## 🚀 About
 Computational workflows, which define complex, multi-step procedures for automated execution, are crucial for ensuring reproducibility, scalability, and efficiency in scientific research. The FAIRagro Scientific Workflow Infrastructure (SciWIn) empowers scientists to create, execute, share, and publish these workflows, promoting collaboration and transparency.
 
-This repository consists of two complementary tools: **SciWIn-Client** and **SciWIn-Studio** (currently in testing).
+SciWIn consists of two complementary tools: **SciWIn-Client** (this repo) and [**SciWIn-Studio**](https://github.com/fairagro/sciwin_studio).
 
 Reproducibility in computational research is essential for effective collaboration, result verification, and maintaining transparency. However, it remains challenging due to complex workflows, inconsistent data management practices, and dependencies on specific software environments. **SciWIn-Client** is a command-line tool designed to simplify the creation, recording, annotation, and execution of computational workflows. It enables researchers to interactively use intuitive commands to track tasks such as data extraction, cleaning, transformation, analysis, visualization, and computational simulation. By automating and standardizing workflows, SciWIn-Client minimizes error sources and supports transparent, reproducible Open Science practices.
 
