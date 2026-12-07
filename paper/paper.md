@@ -141,7 +141,7 @@ baseCommand:
 
 As Git is used to determine changes, a Git repository is a hard requirement. However, version control is already best practice for the intended users and it provides versioning of the generated files for free. A `.gitignore` can be used to ignore temporary directories or files may be created by the command.
 
-While the system can automatically infer `inputs` and `outputs`, it also has inherent limits. Therefore users also have the option to define `inputs` and `outputs` explicitly.
+While the system can automatically infer `inputs` and `outputs`, it also has inherent limits like hardcoded paths in the scripts. Therefore users also have the option to define `inputs` and `outputs` explicitly.
 
 ### Containers
 A tool recorded from a local run depends on the researcher's environment. To make the resulting CWL portable, a container can be attached either as an image reference or as a path to a local Dockerfile that is built on execution. For Python and R scripts, SciWIn-Client is able to resolve a container automatically from the project's dependency files (`requirements.txt`, `pyproject.toml`, `DESCRIPTION`) using a curated SBOM-based registry maintained by the project.
