@@ -49,7 +49,7 @@ Implemented in Rust for reliability, SciWIn-Client integrates natively with Git 
 
 # Statement of need
 Automated computational workflows are essential for managing complex, multi-step data analysis across various scientific disciplines. Significant effort has been invested into domain-specific languages that formalize and standardize computational scientific processes, thereby enhancing reproducibility, scalability and efficiency. 
-To harmonize those workflow languages, the Common Workflow Language (CWL) was introduced as universal standard [@Crusoe.2022]. Its design emphasizes flexibility and machine readability but its verbose YAML-based syntax poses a substantial barrier to adoption among researchers unfamiliar with structured data formats. 
+The Common Workflow Language (CWL) was introduced as standard that implements the workflow features commonly used by workflow authors that are commonnly implemented by workflow engines [@Crusoe.2022]. Its design emphasizes flexibility and machine readability but its verbose YAML-based syntax poses a substantial barrier to adoption among researchers unfamiliar with structured data formats. 
 
 In our opinion CWL is predestined to be written by machines rather than humans, which ultimately motivated the conception of SciWIn-Client. 
 SciWIn-Client provides an intuitive command-line interface that automates CWL generation and management. It translates typical research computing tasks into structured, version-controlled workflow definitions, effectively allowing scientists to "write CWL by doing science."
