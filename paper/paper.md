@@ -21,7 +21,7 @@ authors:
     affiliation: 2
   - name: Florian Hoedt
     orcid: 0000-0002-6068-1659
-    affiliation: 1,4
+    affiliation: "1,4"
   - name: Harald von Waldow
     orcid: 0000-0003-4800-2833
     affiliation: 1
