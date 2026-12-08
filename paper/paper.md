@@ -44,7 +44,7 @@ bibliography: paper.bib
 ---
 
 # Summary
-SciWIn-Client is a command-line tool for creating, executing and managing  reproducible workflows using the _Common Workflow Language (CWL)_[@Crusoe.2022], developed within the FAIRagro consortium [@Ewert.2023] as part of the Scientific Workflow Infrastructure (SciWIn). It wraps ordinary shell commands and automatically generates CWL definitions, allowing scientists to write CWL using the familiar commands rather than hand-authoring verbose specifications.
+SciWIn-Client is a command-line tool for creating, executing and managing  reproducible workflows using the _Common Workflow Language (CWL)_ [@Crusoe.2022], developed within the FAIRagro consortium [@Ewert.2023] as part of the Scientific Workflow Infrastructure (SciWIn). It wraps ordinary shell commands and automatically generates CWL definitions, allowing scientists to write CWL using the familiar commands rather than hand-authoring verbose specifications.
 Implemented in Rust for reliability, SciWIn-Client integrates natively with Git for version control and provenance tracking. It supports both local and remote workflow execution and is interoperable with the Workflow RO-Crate [@{Bacall.2026}] and Workflow Run RO-Crate [@Leo.2024] standards. 
 
 # Statement of need
@@ -55,15 +55,15 @@ SciWIn-Client provides an intuitive command-line interface that automates CWL ge
 # State of the field
 Tools such as Nextflow [@DiTommaso.2017], Snakemake [@Molder.2021] and Galaxy [@Giardine.2005;@TheGalaxyCommunity.2024] are widely adopted within the scientific community, with a broad set of workflows especially for the OMICS-community (e.g. nf-core [@Ewels.2020;@Langer.2025]). In many agricultural research contexts data processing and analysis however still involve individually developed scripts and domain-specific workflows. 
 
-Bringing such individual scripts into these is a substantial hurdle: Nextflow, requires learning the Groovy-based workflow DSL, Galaxy tools may need curation before they become available on a public usegalaxy.* server, with workflows authored for Galaxy are often coupled to the tools of a particular Galaxy instance.
+Bringing such individual scripts into these platforms is a substantial hurdle: Nextflow, requires learning the Groovy-based workflow DSL, Galaxy tools may need curation before they become available on a public usegalaxy.* server, and Galaxy workflows are often coupled to the tools of a particular Galaxy instance.
 
 CWL was introduced as a vendor-neutral, platform-agnostic standard, but bridges from established systems remain limited: Nextflow's cwl2nxf converter [@DiTommaso.2018] was discontinued as a prototype in 2025, Galaxy's CWL support has been an open draft since 2021 [@Soranzo.2021], and Snakemake's `--export-cwl` merely wraps a Snakemake call in CWL.
-Beyond that, the CWL ecosystem is rather thin. While several established runners exist (e.g., cwltool, Toil [@Vivian.2017], REANA, and Arvados)[@{CommonWorkflowLanguage.b}], they are either WSL-dependent on Windows, incomplete, or outdated. Moreover, the space of authoring tools is sparse [@{CommonWorkflowLanguage.}]. Rabix offered a graphical editor (Rabix Composer)[@Kaushik.2016] but further development was made closed-source and moved into the Seven Bridges Platform [@RabixComposercontributors.2021]. The open-sourced version has been unmaintained for over 5 years and is significantly outdated. Many other generators like `scriptcwl` [@Van_der_zwaan.2019] (last commit 2020) are outdated as well or restricted to Python, Python argparse programs or webforms like `Janis` [@PMCCBioinformaticsCore.2023] (last commit 2023), `argparse2tool`[@Rasche.2024] (last commit 2024) or `ToolJig` [@Piccolo.2021]. The `zatsu-cwl-generator` [@Tanjo.2022] (last commit 2022) is the closest to our approach.
+Beyond that, the CWL ecosystem is rather thin. While several established runners exist (e.g., cwltool, Toil [@Vivian.2017], REANA, and Arvados) [@{CommonWorkflowLanguage.b}], they are either WSL-dependent on Windows, incomplete, or outdated. Moreover, the space of authoring tools is sparse [@{CommonWorkflowLanguage.}]. Rabix offered a graphical editor (Rabix Composer)[@Kaushik.2016] but further development was made closed-source and moved into the Seven Bridges Platform [@RabixComposercontributors.2021]. The open-sourced version has been unmaintained for over 5 years and is significantly outdated. Many other generators like `scriptcwl` [@Van_der_zwaan.2019] (last commit 2020) are outdated as well or restricted to Python, Python argparse programs or webforms like `Janis` [@PMCCBioinformaticsCore.2023] (last commit 2023), `argparse2tool` [@Rasche.2024] (last commit 2024) or `ToolJig` [@Piccolo.2021]. The `zatsu-cwl-generator` [@Tanjo.2022] (last commit 2022) is the closest to our approach.
 
 ReproZip [@Chirigati.2016], noWorkflow [@Pimentel.2017], and Sciunit [@TonThat.2017] also use execution traces, but to capture, package or reproduce an execution. They demonstrate that execution traces and runtime information can be used to support reproducibility and provenance capture. However, their primary objective is to capture, package, or reproduce information about an execution, whereas SciWIn-Client builds on this information to generate a machine-actionable workflow description.
 
 # Software design
-SciWIn-Client (short: `s4n`)is built around one design decision: a CWL `CommandLineTool` is created by observing a command's actual execution, rather than by parsing the command line or by filling in a form. A command line alone provides no information about which files are written, so a purely static approach (such as `zatsu-cwl-generator`) cannot produce the `outputs` of a tool. Everything else follows from this decision and the goal of seamlessly integrating into the researcher's existing mode of operation: using a terminal, scripts and Git. Git also enables interoperability with research data management frameworks such as DataPLANT's ARC [@DataPLANT.2025;@Weil.2023] format, a Git-based implementation of the RO-Crate standard[@SoilandReyes.2022]. 
+SciWIn-Client (short: `s4n`) is built around one design decision: a CWL `CommandLineTool` is created by observing a command's actual execution, rather than by parsing the command line or by filling in a form. A command line alone provides no information about which files are written, so a purely static approach (such as `zatsu-cwl-generator`) cannot produce the `outputs` of a tool. Everything else follows from this decision and the goal of seamlessly integrating into the researcher's existing mode of operation: using a terminal, scripts and Git. Git also enables interoperability with research data management frameworks such as DataPLANT's ARC [@DataPLANT.2025;@Weil.2023] format, a Git-based implementation of the RO-Crate standard [@SoilandReyes.2022]. 
 
 ![Overview of SciWIn-Client's architecture. \label{fig:overview}](assets/overview.png)
 
@@ -74,12 +74,12 @@ SciWIn-Client (short: `s4n`)is built around one design decision: a CWL `CommandL
 Rust was chosen for practical reasons beyond type safety. It produces a single self-contained binary without a language runtime, which lowers the installation and configuration barrier for researchers, and it runs natively on Windows, Linux and macOS. The price is a smaller pool of potential scientific contributors compared to Python, and the need to implement a CWL engine instead of reusing an existing one.
 
 ## Authoring tools
-When users invoke a command or script using the `s4n create` prefix, SciWIn-Client automatically generates a tool following a simple 4 step process:
+Prefixing a command with `s4n create` generates a tool in a four step process:
 
 1. Parse the command-line into `inputs` and `baseCommand` of a preliminary `CommandLineTool`.
-2. Execut it locally ("probe") and use Git to detect changed files and directories, which become `outputs`. 
-3. Add Requirements such as containers, network access, environment variables using `s4n create`'s command options. 
-4. Post-process e.g.EDAM format annotation, path relativization and array input detection.
+2. Execute it locally ("probe") and use Git to detect changed files and directories, which become `outputs`. 
+3. Add requirements such as containers, network access, environment variables using `s4n create`'s command options. 
+4. Post-process e.g. EDAM format annotation, path relativization and array input detection.
 
 Example:
 ```bash
