@@ -138,7 +138,7 @@ A Git repository is required. However, version control is already best practice 
 While the system can automatically infer `inputs` and `outputs`, it also has inherent limits like hardcoded paths in the scripts. Therefore users also have the option to define `inputs` and `outputs` explicitly.
 
 ### Containers
-To make the resulting CWL portable, a container can be attached either as an image reference or as a path to a local Dockerfile that is built on execution. For Python and R scripts, SciWIn-Client is able to resolve a container automatically from the project's dependency files (`requirements.txt`, `pyproject.toml`, `DESCRIPTION`) using a curated SBOM-based registry maintained by the project.
+To make recorded tools portable, a container can be attached either as an image reference or as a local Dockerfile that is built on execution. For Python and R scripts, SciWIn-Client resolves a container automatically from the project's dependency files (`requirements.txt`, `pyproject.toml`, `DESCRIPTION`) using a curated SBOM-based registry maintained by the project.
 
 ## Connecting tools
 `s4n connect` links the output of one tool to the input of another by name or adds new workflow-wide `inputs` and `outputs`. The workflow is therefore built incrementally from tools that already exist, and the generated CWL Workflow stays a plain, editable document. 
