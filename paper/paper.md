@@ -129,7 +129,7 @@ outputs:
     glob: election.png
 
 baseCommand:
-- python
+- python3
 - code/plot_election.py
 ```
 
