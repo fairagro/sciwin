@@ -44,48 +44,42 @@ bibliography: paper.bib
 ---
 
 # Summary
-SciWIn-Client is a command-line tool developed within the FAIRagro consortium [@Ewert.2023] as part of the Scientific Workflow Infrastructure (SciWIn). It is designed to streamline the creation, execution and management of reproducible computational workflows using the _Common Workflow Language (CWL)_[@Crusoe.2022]. By wrapping ordinary command-line commands with a thin layer of tooling, SciWIn-Client automatically generates CWL definitions, allowing scientists to write CWL using the well-known commands rather than hand-authoring verbose specifications.
-Implemented in Rust for reliability, SciWIn-Client integrates natively with Git for version control and provenance tracking. It supports both local and remote workflow execution and is interoperable with the Workflow RO-Crate [@{Bacall.2026}] and Workflow Run RO-Crate [@Leo.2024] standards. Furthermore SciWIn-Client is interoperable with research data management frameworks such as DataPLANT's ARC format [@DataPLANT.2025;@Weil.2023].
+SciWIn-Client is a command-line tool for creating, executing and managing  reproducible workflows using the _Common Workflow Language (CWL)_ [@Crusoe.2022], developed within the FAIRagro consortium [@Ewert.2023] as part of the Scientific Workflow Infrastructure (SciWIn). It wraps ordinary shell commands and automatically generates CWL definitions, allowing scientists to write CWL using the familiar commands rather than hand-authoring verbose specifications.
+Implemented in Rust for reliability, SciWIn-Client integrates natively with Git for version control and provenance tracking. It supports both local and remote workflow execution and is interoperable with the Workflow RO-Crate [@{Bacall.2026}] and Workflow Run RO-Crate [@Leo.2024] standards. 
 
 # Statement of need
-Automated computational workflows are essential for managing complex, multi-step data analysis across various scientific disciplines. Significant effort has been invested into domain-specific languages that formalize and standardize computational scientific processes, thereby enhancing reproducibility, scalability and efficiency. 
-The Common Workflow Language (CWL) was introduced as standard that implements the workflow features commonly used by workflow authors that are commonnly implemented by workflow engines [@Crusoe.2022]. Its design emphasizes flexibility and machine readability but its verbose YAML-based syntax poses a substantial barrier to adoption among researchers unfamiliar with structured data formats. 
+CWL standardizes the workflow features common to most workflow engines [@Crusoe.2022]. Its design emphasizes flexibility and machine readability but its verbose YAML-based syntax poses a substantial barrier to adoption among researchers unfamiliar with structured data formats. 
 
-In our opinion CWL is predestined to be written by machines rather than humans, which ultimately motivated the conception of SciWIn-Client. 
 SciWIn-Client provides an intuitive command-line interface that automates CWL generation and management. It translates typical research computing tasks into structured, version-controlled workflow definitions, effectively allowing scientists to "write CWL by doing science."
 
 # State of the field
-Tools such as Nextflow [@DiTommaso.2017], Snakemake [@Molder.2021] and Galaxy [@Giardine.2005;@TheGalaxyCommunity.2024] have achieved significant adoption within the scientific community. They offer powerful execution environments and rich graphical or scripting environments. Significant effort was put in providing a broad set of workflows especially for the OMICS-community (e.g. nf-core [@Ewels.2020;@Langer.2025]). In many agricultural research contexts data processing and analysis however still involve individually developed scripts and domain-specific workflows. 
+Tools such as Nextflow [@DiTommaso.2017], Snakemake [@Molder.2021] and Galaxy [@Giardine.2005;@TheGalaxyCommunity.2024] are widely adopted within the scientific community, with a broad set of workflows especially for the OMICS-community (e.g. nf-core [@Ewels.2020;@Langer.2025]). In many agricultural research contexts data processing and analysis however still involve individually developed scripts and domain-specific workflows. 
 
-Bringing such individual scripts into established workflow platforms can present a substantial hurdle. With Nextflow, researchers need to learn the Groovy-based workflow DSL. In Galaxy, tools may need to undergo a curation and integration process before they become available on a public usegalaxy.* server. Moreover, workflows authored for Galaxy are often coupled to the tools of a particular Galaxy instance, and portability across infrastructures may require additional adaptation.
+Bringing such individual scripts into these platforms is a substantial hurdle: Nextflow requires learning the Groovy-based workflow DSL, Galaxy tools may need curation before they become available on a public usegalaxy.* server, and Galaxy workflows are often coupled to the tools of a particular Galaxy instance.
 
-CWL was introduced as a vendor-neutral, platform agnostic standard to address fragmentation and portability. There were efforts to make Galaxy and Nextflow compliant to this standard [@DiTommaso.2018].  However, the cwl2nxf converter for Nextflow remained a prototype which was discontinued in 2025, and CWL support in Galaxy has been an open draft since 2021 [@Soranzo.2021]. Snakemake has `--export-cwl` which however just wraps a call to the Snakemake program in a CWL description using the Snakemake Docker container.
-The adoption of CWL remains lower than that of Snakemake, Nextflow and Galaxy. Its verbose, YAML-based syntax requires familiarity with structured data formats and workflow abstractions that many domain researchers do not possess. The CWL ecosystem further compounds this problem. While several established runners exist (e.g., cwltool, Toil [@Vivian.2017], REANA, and Arvados)[@{CommonWorkflowLanguage.b}], they are either WSL-dependent on Windows, incomplete, or outdated. Moreover, the space of authoring tools is sparse [@{CommonWorkflowLanguage.}]. Rabix offered a graphical editor (Rabix Composer)[@Kaushik.2016] but further development was made closed-source and moved into the Seven Bridges Platform [@RabixComposercontributors.2021]. The open-sourced version has been unmaintained for over 5 years and is significantly outdated. Many other generators like `scriptcwl` [@Van_der_zwaan.2019] (last commit 2020) are outdated as well or restricted to Python, Python argparse programs or webforms like `Janis` [@PMCCBioinformaticsCore.2023] (last commit 2023), `argparse2tool`[@Rasche.2024] (last commit 2024) or `ToolJig` [@Piccolo.2021]. The `zatsu-cwl-generator` [@Tanjo.2022] (last commit 2022) is the closest to our approach, but it parses a command without running it, so it cannot observe files the command creates.
+CWL was introduced as a vendor-neutral, platform-agnostic standard, but bridges from established systems remain limited: Nextflow's cwl2nxf converter [@DiTommaso.2018] was discontinued as a prototype in 2025, Galaxy's CWL support has been an open draft since 2021 [@Soranzo.2021], and Snakemake's `--export-cwl` merely wraps a Snakemake call in CWL.
+Beyond that, the CWL ecosystem is rather thin. While several established runners exist (e.g., cwltool, Toil [@Vivian.2017], REANA, and Arvados) [@{CommonWorkflowLanguage.b}], they are either WSL-dependent on Windows, incomplete, or outdated. Moreover, the space of authoring tools is sparse [@{CommonWorkflowLanguage.}]. Rabix offered a graphical editor (Rabix Composer) [@Kaushik.2016] but further development was made closed-source and moved into the Seven Bridges Platform [@RabixComposercontributors.2021]. The open-sourced version has been unmaintained for over 5 years and is significantly outdated. Many other generators like `scriptcwl` [@Van_der_zwaan.2019] (last commit 2020) are outdated as well or restricted to Python, Python argparse programs or webforms like `Janis` [@PMCCBioinformaticsCore.2023] (last commit 2023), `argparse2tool` [@Rasche.2024] (last commit 2024) or `ToolJig` [@Piccolo.2021]. The `zatsu-cwl-generator` [@Tanjo.2022] (last commit 2022) is the closest to our approach.
 
-SciWIn-Client addresses this authoring gap by allowing researchers to create CWL workflows from their existing command-line-oriented workflows without requiring them to author the CWL document manually. It has no dependency on a specific workflow platform, integrates with Git-based workflows, and is distributed as a single self-contained binary.
-
-A conceptually close work are tools capturing the computational environment or provenance through execution, e.g. ReproZip [@Chirigati.2016], noWorkflow [@Pimentel.2017], and Sciunit [@TonThat.2017]. They demonstrate that execution traces and runtime information can be used to support reproducibility and provenance capture. However, their primary objective is to capture, package, or reproduce information about an execution, whereas SciWIn-Client builds on this information to generate a machine-actionable workflow description.
+ReproZip [@Chirigati.2016], noWorkflow [@Pimentel.2017], and Sciunit [@TonThat.2017] also use execution traces, but to capture, package or reproduce an execution. They demonstrate that execution traces and runtime information can be used to support reproducibility and provenance capture. However, their primary objective is to capture, package, or reproduce information about an execution, whereas SciWIn-Client builds on this information to generate a machine-actionable workflow description.
 
 # Software design
-SciWIn-Client (short: `s4n`) was built around one simple design decision. A CWL `CommandLineTool` document is created from observing a command's actual execution, rather than by parsing the command line or asking the user to fill in a form. A command line alone provides no information about which files are written, so a purely static approach (such as `zatsu-cwl-generator`) cannot produce the `outputs` of a tool. Everything else follows from this decision and the goal of seamlessly integrating into the researcher's existing mode of operation: using a terminal, scripts and Git. Git integration also provides built-in version control and interoperability with research data management frameworks such as DataPLANT's ARC [@DataPLANT.2025;@Weil.2023] format which can be viewed as a Git-based implementation of the RO-Crate standard[@SoilandReyes.2022]. 
+SciWIn-Client (short: `s4n`) is built around one design decision: a CWL `CommandLineTool` is created by observing a command's actual execution, rather than by parsing the command line or by filling in a form. A command line alone provides no information about which files are written, so a purely static approach (such as `zatsu-cwl-generator`) cannot produce the `outputs` of a tool. Everything else follows from this decision and the goal of seamlessly integrating into the researcher's existing mode of operation: using a terminal, scripts and Git. Git also enables interoperability with research data management frameworks such as DataPLANT's ARC [@DataPLANT.2025;@Weil.2023] format, a Git-based implementation of the RO-Crate standard [@SoilandReyes.2022]. 
 
-![Overview of SciWIn-Client design. The `s4n` binary is a thin front end over the shared `sciwin` library, which builds on the `commonwl`, `reana` and `rocrate` libraries. Tools are authored by observing a command inside a Git repository, are connected into workflows, and are executed on a local, Docker, TES or REANA backend. Each run can be exported as a Workflow Run RO-Crate.\label{fig:overview}](assets/overview.png)
+![Overview of SciWIn-Client's architecture. \label{fig:overview}](assets/overview.png)
 
 ## Architecture
-`s4n` is a thin command-line layer around the `sciwin` library, so that multiple frontends can be supported. 
-`sciwin` is organized into authoring (tool and workflow generation), execution, provenance, container resolution and repository handling. It combines three further libraries that were developed alongside it because no promising equivalent existed in the Rust ecosystem: `commonwl` (CWL parsing and an execution engine), `reana` (a client for the REANA [@Simko.2019] API) and `rocrate` (reading and building RO-Crates). They are published on `crates.io` separately, so they can be reused independently of SciWIn.
+`s4n` is a thin command-line layer around the `sciwin` library, so that multiple frontends can be supported (\autoref{fig:overview}).
+`sciwin` is organized into authoring (tool and workflow generation), execution, provenance, container resolution and repository handling. It combines three further libraries that were developed alongside it because no promising equivalent existed in the Rust ecosystem: `commonwl` (CWL parsing and an execution engine), `reana` (a client for the REANA [@Simko.2019] API) and `rocrate` (reading and building RO-Crates). 
 
-Rust was chosen for practical reasons beyond type safety. It produces a single self-contained binary without a language runtime, which lowers the installation and configuration barrier for researchers, and it runs natively on Windows, Linux and macOS. This fills a gap the reference CWL runner has, as it requires WSL on Windows. The price is a smaller pool of potential scientific contributors compared to Python, and the need to implement a CWL engine instead of reusing an existing one.
-
-An overview of the architecture is shown in \autoref{fig:overview}.
+Rust was chosen for practical reasons beyond type safety. It produces a single self-contained binary without a language runtime, which lowers the installation and configuration barrier for researchers, and it runs natively on Windows, Linux and macOS. The price is a smaller pool of potential scientific contributors compared to Python, and the need to implement a CWL engine instead of reusing an existing one.
 
 ## Authoring tools
-When users invoke a command or script using the `s4n create` prefix, SciWIn-Client automatically generates a tool following a simple 4 step process:
+Prefixing a command with `s4n create` generates a tool in a four step process:
 
-1. The command-line is used to parse `inputs` and `baseCommand` to construct a preliminary `CommandLineTool`.
-2. The preliminary `CommandLineTool` is executed locally ("probe"). Git is used in background to determine changes in the file system. Changed files and directories are added as `outputs`. 
-3. Requirement metadata such as containers, network access, environment variables are added to the preliminary `CommandLineTool` by `s4n create`'s command options. 
-4. The preliminary `CommandLineTool` is finalized by post processing steps such as EDAM format annotation, path relativization and array input detection.
+1. Parse the command-line into `inputs` and `baseCommand` of a preliminary `CommandLineTool`.
+2. Execute it locally ("probe") and use Git to detect changed files and directories, which become `outputs`. 
+3. Add requirements such as containers, network access, environment variables using `s4n create`'s command options. 
+4. Post-process e.g. EDAM format annotation, path relativization and array input detection.
 
 Example:
 ```bash
@@ -135,22 +129,22 @@ outputs:
     glob: election.png
 
 baseCommand:
-- python
+- python3
 - code/plot_election.py
 ```
 
-As Git is used to determine changes, a Git repository is a hard requirement. However, version control is already best practice for the intended users and it provides versioning of the generated files for free. A `.gitignore` can be used to ignore temporary directories or files may be created by the command.
+A Git repository is required. However, version control is already best practice for the intended users. A `.gitignore` can be used to ignore temporary directories or files that may be created by the command.
 
 While the system can automatically infer `inputs` and `outputs`, it also has inherent limits like hardcoded paths in the scripts. Therefore users also have the option to define `inputs` and `outputs` explicitly.
 
 ### Containers
-A tool recorded from a local run depends on the researcher's environment. To make the resulting CWL portable, a container can be attached either as an image reference or as a path to a local Dockerfile that is built on execution. For Python and R scripts, SciWIn-Client is able to resolve a container automatically from the project's dependency files (`requirements.txt`, `pyproject.toml`, `DESCRIPTION`) using a curated SBOM-based registry maintained by the project.
+To make recorded tools portable, a container can be attached either as an image reference or as a local Dockerfile that is built on execution. For Python and R scripts, SciWIn-Client resolves a container automatically from the project's dependency files (`requirements.txt`, `pyproject.toml`, `DESCRIPTION`) using a curated SBOM-based registry maintained by the project.
 
 ## Connecting tools
 `s4n connect` links the output of one tool to the input of another by name or adds new workflow-wide `inputs` and `outputs`. The workflow is therefore built incrementally from tools that already exist, and the generated CWL Workflow stays a plain, editable document. 
 
-## Workflow Execution
-SciWIn-Client supports workflow execution on multiple backends (see \autoref{tbl:backends}) through the `s4n execute` command. The desired backend can be selected using the `--engine` flag. `s4n execute` accepts a CWL document or a Workflow RO-Crate [@{Bacall.2026}] or Workflow Run RO-Crate [@Leo.2024] for every backend.
+## Workflow execution
+`s4n execute` runs a CWL document, Workflow RO-Crate [@{Bacall.2026}] or Workflow Run RO-Crate [@Leo.2024] on the backend selected with `--engine` (\autoref{tbl:backends}).
 
 : Overview of available backends.\label{tbl:backends}
 
@@ -161,7 +155,7 @@ SciWIn-Client supports workflow execution on multiple backends (see \autoref{tbl
 | `tes` | Submits tasks to a GA4GH Task Execution Service (TES) 1.1 server [@Kanitz.2024]. |
 | `reana` | Submits the workflow to a REANA instance. (Not part of `commonwl`) |
 
-The conformance with the CWL conformance test suite of `commonwl`'s backends is tracked using continuous integration and is 99% (97% required) across all current backends. 
+`commonwl`'s backends pass 99% of the CWL conformance tests (97% required), tracked in CI.
 
 ## Trade-offs and limitations
 - A Git repository is required, and observation only captures effects visible in the working tree.
@@ -169,13 +163,11 @@ The conformance with the CWL conformance test suite of `commonwl`'s backends is 
 - The tool targets command-line driven workflows. Interactive or graphical programs cannot be recorded.
 
 # Research impact statement
-SciWIn-Client was used within FAIRagro to build the workflow for Use Case 6  (high-throughput crop growth simulation) [@Gitahi.2026;@Gitahi.2026b]. The resulting workflow was published on WorkflowHub [@Gustafsson.2025;@Gitahi.2026b] and annotated using DataPLANT tooling, which shows that SciWIn-created workflows can be moved into ARC-based research data management [@Brilhaus.2026]. Workflows can be executed on the FAIRagro REANA instance operated in the de.NBI Cloud.
+SciWIn-Client was used within FAIRagro to build the workflow for Use Case 6 (high-throughput crop growth simulation) [@Gitahi.2026;@Gitahi.2026b]. The resulting workflow was published on WorkflowHub [@Gustafsson.2025;@Gitahi.2026b] and annotated using DataPLANT tooling, which shows that SciWIn-created workflows can be moved into ARC-based research data management [@Brilhaus.2026]. Workflows can be executed on the FAIRagro REANA instance operated in the de.NBI Cloud.
 
-The software has been taught and presented to its target community of agricultural and life science researchers. SciWIn-Client was presented at the 2nd Conference on Research Data Infrastructure (CoRDI 2025) [@Krumsieck.2025;@Krumsieck.2025b]. A hands-on workshop on SciWIn-Client was held at the Boosting Biodata Bootcamp 2026 [@Leidel.2026]. It has also been demonstrated at several further events, including the NFDI4LS Conference and the FAIRagro Community Summit [@Krumsieck.2025c;@Krumsieck.2025d;@Krumsieck.2026b;@Krumsieck.2026].
+SciWIn-Client has been presented to agricultural and life science researchers at CoRDI 2025 [@Krumsieck.2025;@Krumsieck.2025b], in a hands-on workshop at the Boosting Biodata Bootcamp 2026 [@Leidel.2026], and at further events including the NFDI4LS Conference and the FAIRagro Community Summit [@Krumsieck.2025c;@Krumsieck.2025d;@Krumsieck.2026b;@Krumsieck.2026].
 
 The release binaries have been downloaded more than 1700 times as of October 2026 ([Collected download data](https://github.com/fairagro/m4.4_metrics)). The supporting libraries `commonwl`, `reana` and `rocrate` are published separately on `crates.io`.
-
-The source code is openly available at https://github.com/fairagro/sciwin under the MIT or Apache-2.0 license, and the project welcomes community contributions.
 
 # CRediT authorship contribution statement
 
@@ -192,7 +184,6 @@ We gratefully acknowledge the financial support of the German Research Foundatio
 This work was supported by the de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) and ELIXIR-DE (Forschungszentrum Jülich and W-de.NBI-001, W-de.NBI-004, W-de.NBI-008, W-de.NBI-010, W-de.NBI-013, W-de.NBI-014, W-de.NBI-016, W-de.NBI-022).
 
 # AI usage disclosure
-All paper content was written manually and reflects the careful thought and input of the authors. 
-SciWIn is an open source project, and as such contributors are free to use any tools, AI or otherwise, to generate code contained in pull requests or commits. Claude Code was used as assistant to help with implementation of individual parts. It was mainly used for code generation, refactoring and documentation. All commits and pull requests are reviewed by the core developers and often iterated on multiple times; therefore, all content in the repository represents the effort and judgment of the authors.
+Claude Code was used to suggest condensed wording for parts of the paper; all text was reviewed and edited by the authors. It also assisted with implementation of individual parts. It was mainly used for code generation, refactoring and documentation. All commits and pull requests are reviewed by the core developers and often iterated on multiple times; therefore, all content in the repository represents the effort and judgment of the authors.
 
 # References
