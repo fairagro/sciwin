@@ -9,7 +9,7 @@
 [![🦀 Continuous Integration](https://github.com/fairagro/sciwin/actions/workflows/ci.yml/badge.svg)](https://github.com/fairagro/sciwin/actions/workflows/ci.yml)
 ![GitHub License](https://img.shields.io/badge/license-Apache--2.0_OR_MIT-green)
 [![GitHub Release](https://img.shields.io/github/v/release/fairagro/sciwin)](https://github.com/fairagro/sciwin/releases/latest)
-[![GitHub Downloads](https://raw.githubusercontent.com/fairagro/m4.4_metrics/refs/heads/master/sciwin_badge.svg)]([https](https://github.com/fairagro/sciwin/releases/latest))
+[![GitHub Downloads](https://raw.githubusercontent.com/fairagro/m4.4_metrics/refs/heads/master/sciwin_badge.svg)](https://github.com/fairagro/sciwin/releases/latest)
 
 
 ⭐ **Star this Repo** to say "Thank you!" ⭐
@@ -53,7 +53,7 @@ or the FAIRagro Blogpost:
 ## 🚀 About
 Computational workflows, which define complex, multi-step procedures for automated execution, are crucial for ensuring reproducibility, scalability, and efficiency in scientific research. The FAIRagro Scientific Workflow Infrastructure (SciWIn) empowers scientists to create, execute, share, and publish these workflows, promoting collaboration and transparency.
 
-This repository consists of two complementary tools: **SciWIn-Client** and **SciWIn-Studio** (currently in testing).
+SciWIn consists of two complementary tools: **SciWIn-Client** (this repo) and [**SciWIn-Studio**](https://github.com/fairagro/sciwin_studio).
 
 Reproducibility in computational research is essential for effective collaboration, result verification, and maintaining transparency. However, it remains challenging due to complex workflows, inconsistent data management practices, and dependencies on specific software environments. **SciWIn-Client** is a command-line tool designed to simplify the creation, recording, annotation, and execution of computational workflows. It enables researchers to interactively use intuitive commands to track tasks such as data extraction, cleaning, transformation, analysis, visualization, and computational simulation. By automating and standardizing workflows, SciWIn-Client minimizes error sources and supports transparent, reproducible Open Science practices.
 
@@ -210,6 +210,13 @@ By default this runs on the `local` engine. `--engine` also accepts `docker` (ev
 ![dfg](docs/src/assets/dfg.png)
 
 DFG project number 501899475
+
+## Acknowledgements
+ 
+This work was created as part of the NFDI consortium FAIRagro (www.fairagro.net). We gratefully acknowledge the financial support of the German Research Foundation (DFG) – project number 501899475.
+ 
+<img src="https://fairagro.net/assets/Fairagro_Logo_lb_ohLiRand_weiss.svg" alt="FAIRagro Logo" style="width:300px;" />
+
 
 ## ⚖️ License
 
